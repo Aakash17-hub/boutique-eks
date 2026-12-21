@@ -1,5 +1,7 @@
 # Online Boutique on AWS EKS with a Self-Hosted CI/CD Pipeline
 
+[![validate](https://github.com/Aakash17-hub/boutique-eks/actions/workflows/validate.yml/badge.svg)](https://github.com/Aakash17-hub/boutique-eks/actions/workflows/validate.yml)
+
 A hands-on cloud/DevOps project: a self-hosted **GitLab -> Jenkins -> Amazon ECR -> Amazon EKS** pipeline that builds and deploys the Google *Online Boutique* microservices demo, with a least-privilege deploy role and automatic rollback when a rollout fails.
 
 > This pipeline runs inside the AWS lab built in [devops-lab-infra](https://github.com/Aakash17-hub/devops-lab-infra) (VPC, bastion, private-subnet GitLab and Jenkins).

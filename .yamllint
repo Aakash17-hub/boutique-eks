@@ -1,0 +1,12 @@
+extends: relaxed
+
+# frontend/ and cartservice/ are the upstream Online Boutique sources.
+ignore: |
+  frontend/
+  cartservice/
+
+rules:
+  line-length: disable
+  indentation:
+    spaces: consistent
+    indent-sequences: whatever
