@@ -1,0 +1,37 @@
+name: validate
+
+# Static checks on every push and pull request: YAML syntax and the Kubernetes
+# manifests against the API schemas. Nothing here touches AWS or a cluster;
+# builds and deploys run in Jenkins.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      KUBECONFORM_VERSION: v0.6.7
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: yamllint
+        run: |
+          pip install --quiet yamllint
+          yamllint --strict .
+
+      - name: Install kubeconform
+        run: |
+          curl -fsSL -o kc.tgz "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz"
+          tar xzf kc.tgz kubeconform
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Validate Kubernetes manifests
+        # eks-lab.yaml is an eksctl ClusterConfig, not a Kubernetes object, so yamllint covers it.
+        run: kubeconform -strict -summary -output text namespace.yaml jenkins-deployment-rbac.yaml kubernetes-manifests.yaml

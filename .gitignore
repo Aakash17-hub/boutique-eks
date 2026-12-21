@@ -1,1 +1,16 @@
+# Local audit output
 aws-full-account-audit.txt
+
+# Secrets and local files
+*.pem
+*.key
+.env
+kubeconfig*
+.kube/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
